@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { VNode } from 'vue';
+import { trackUsage } from '@/utils/analytics';
 import { mount } from '@vue/test-utils';
 import Show from '../../resources/js/pages/LinkPage/Show.vue';
 import { REPEAT_MS } from '../../resources/js/composables/useLinkPageStats';
@@ -30,6 +31,8 @@ vi.mock('@/components/calendar/ModuleEventCalendar.vue', async () => {
         }),
     };
 });
+
+vi.mock('@/utils/analytics', () => ({ trackUsage: vi.fn() }));
 
 vi.mock('@/utils/datetime', () => ({ VENUE_TIMEZONE: 'Europe/Madrid' }));
 
@@ -260,5 +263,130 @@ describe('LinkPage statistics', () => {
         home.remove();
 
         expect(beacon).not.toHaveBeenCalled();
+    });
+
+    describe('usage events', () => {
+        const SOCIAL = [
+            {
+                linkId: 'social:0199f3a2-7b1c-7d4e-9a10-3c5b2e8f6d99',
+                network: 'instagram',
+                label: 'Instagram',
+                url: 'https://instagram.example/guild',
+                icon: 'instagram',
+                external: true,
+            },
+        ];
+
+        function recorded(): [string, Record<string, unknown>][] {
+            return vi.mocked(trackUsage).mock.calls.map(([name, data]) => [name, { ...data }]);
+        }
+
+        beforeEach(() => {
+            vi.mocked(trackUsage).mockClear();
+        });
+
+        it('says which kind of thing was clicked and where it sits, never which one', async () => {
+            const base = props();
+            const wrapper = mount(Show, {
+                props: props({
+                    links: {
+                        before: base.links.before,
+                        after: base.links.before.map((link) => ({ ...link, linkId: 'link:after-one' })),
+                    },
+                    social: { position: 'top', links: SOCIAL },
+                }),
+                attachTo: document.body,
+            });
+            vi.mocked(trackUsage).mockClear();
+
+            await wrapper.find('[data-testid="link-page-links-before"] a').trigger('click');
+            await wrapper.find('[data-testid="link-page-links-after"] a').trigger('click');
+            await wrapper.find('[data-testid="link-page-social-link"]').trigger('click');
+            await wrapper.find('[data-testid="link-page-event"] span').trigger('click');
+            await wrapper.find('[data-testid="link-page-featured-link"]').trigger('click');
+            await wrapper.find('[data-testid="calendar-entry-title"]').trigger('click');
+            await wrapper.find('[data-link-id="home"]').trigger('click');
+            await wrapper.find('[data-link-id="notice"]').trigger('click');
+
+            expect(recorded()).toEqual([
+                ['link-page.link.clicked', { target: 'link', position: 'before' }],
+                ['link-page.link.clicked', { target: 'link', position: 'after' }],
+                ['link-page.link.clicked', { target: 'social', position: 'top' }],
+                ['link-page.link.clicked', { target: 'event', position: 'na' }],
+                ['link-page.link.clicked', { target: 'featured', position: 'na' }],
+                ['link-page.link.clicked', { target: 'calendar', position: 'na' }],
+                ['link-page.link.clicked', { target: 'home', position: 'na' }],
+                ['link-page.link.clicked', { target: 'notice', position: 'na' }],
+            ]);
+        });
+
+        it('reports the bottom row of social links', async () => {
+            const wrapper = mount(Show, {
+                props: props({ social: { position: 'bottom', links: SOCIAL } }),
+                attachTo: document.body,
+            });
+            vi.mocked(trackUsage).mockClear();
+
+            await wrapper.find('[data-testid="link-page-social-link"]').trigger('click');
+
+            expect(recorded()).toEqual([
+                ['link-page.link.clicked', { target: 'social', position: 'bottom' }],
+            ]);
+        });
+
+        it('never passes an id, an address or anything else of the click', async () => {
+            const wrapper = mount(Show, { props: props(), attachTo: document.body });
+            vi.mocked(trackUsage).mockClear();
+
+            await wrapper.find('[data-link-id^="link:"]').trigger('click');
+            await wrapper.find('[data-testid="link-page-event"] span').trigger('click');
+            await wrapper.find('[data-testid="calendar-entry-title"]').trigger('click');
+
+            const everything = JSON.stringify(vi.mocked(trackUsage).mock.calls);
+            expect(everything).not.toMatch(/0199f3a2|event-1|event-9|example\.test|discord|http|boardgames/i);
+            for (const [, data] of vi.mocked(trackUsage).mock.calls) {
+                expect(Object.keys(data ?? {}).sort()).toEqual(['position', 'target']);
+            }
+        });
+
+        it('counts a double tap once and a middle click, but not the context menu', async () => {
+            vi.useFakeTimers({ toFake: ['Date'] });
+            const wrapper = mount(Show, { props: props(), attachTo: document.body });
+            vi.mocked(trackUsage).mockClear();
+            const home = wrapper.find('[data-link-id="home"]');
+
+            await home.trigger('click');
+            await home.trigger('click');
+            await home.trigger('auxclick', { button: 2 });
+            vi.advanceTimersByTime(REPEAT_MS);
+            await home.trigger('auxclick', { button: 1 });
+
+            expect(trackUsage).toHaveBeenCalledTimes(2);
+        });
+
+        it('sends nothing when the page does not count (staff, automated browsers)', async () => {
+            const staff = mount(Show, {
+                props: props({ stats: { endpoint: ENDPOINT, enabled: false } }),
+                attachTo: document.body,
+            });
+            await staff.find('[data-link-id="home"]').trigger('click');
+            staff.unmount();
+
+            Object.defineProperty(navigator, 'webdriver', { value: true, configurable: true });
+            const robot = mount(Show, { props: props(), attachTo: document.body });
+            await robot.find('[data-link-id="home"]').trigger('click');
+
+            expect(trackUsage).not.toHaveBeenCalled();
+        });
+
+        it('does not send an id of a kind it does not know', async () => {
+            const wrapper = mount(Show, { props: props(), attachTo: document.body });
+            vi.mocked(trackUsage).mockClear();
+            wrapper.find('[data-link-id="home"]').element.setAttribute('data-link-id', 'mystery:1');
+
+            await wrapper.find('[data-link-id="mystery:1"]').trigger('click');
+
+            expect(trackUsage).not.toHaveBeenCalled();
+        });
     });
 });

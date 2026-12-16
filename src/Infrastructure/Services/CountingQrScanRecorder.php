@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\LinkPage\Infrastructure\Services;
 
+use App\Application\Analytics\Services\UsagePublisherInterface;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Http\Request;
 use Modules\LinkPage\Application\Contracts\LinkPageStatsRecorderInterface;
@@ -21,6 +22,7 @@ final readonly class CountingQrScanRecorder implements QrScanRecorderInterface
         private Container $container,
         private TrafficFilter $filter,
         private LinkPageStatsRecorderInterface $stats,
+        private UsagePublisherInterface $usage,
     ) {}
 
     public function record(string $qrCodeId): void
@@ -31,6 +33,8 @@ final readonly class CountingQrScanRecorder implements QrScanRecorderInterface
 
         if ($this->filter->shouldCount($request, StatKind::Scan, strtolower($qrCodeId))) {
             $this->stats->recordScan($qrCodeId);
+            // Only a counted scan, and never which code it was
+            $this->usage->record('link-page.qr.visited');
         }
     }
 }

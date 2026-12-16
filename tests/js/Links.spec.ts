@@ -106,7 +106,7 @@ function props(overrides: Partial<LinkPageProps> = {}): LinkPageProps {
 
 describe('OwnLinkButton', () => {
     it('opens a web address in a new tab without leaking the opener or the referrer', () => {
-        const wrapper = mount(OwnLinkButton, { props: { link: link() } });
+        const wrapper = mount(OwnLinkButton, { props: { link: link(), placement: 'before' } });
         const anchor = wrapper.find('a');
 
         expect(anchor.attributes('href')).toBe('https://discord.gg/example');
@@ -117,7 +117,7 @@ describe('OwnLinkButton', () => {
     it('lets mail and phone addresses open their app, in the same tab', () => {
         for (const url of ['mailto:info@example.test', 'tel:+34600123456']) {
             const anchor = mount(OwnLinkButton, {
-                props: { link: link({ url, external: false }) },
+                props: { link: link({ url, external: false }), placement: 'before' },
             }).find('a');
 
             expect(anchor.attributes('href')).toBe(url);
@@ -127,9 +127,9 @@ describe('OwnLinkButton', () => {
     });
 
     it('is named by its title and says it opens a new tab, only when it does', () => {
-        const external = mount(OwnLinkButton, { props: { link: link() } });
+        const external = mount(OwnLinkButton, { props: { link: link(), placement: 'before' } });
         const mail = mount(OwnLinkButton, {
-            props: { link: link({ url: 'mailto:info@example.test', external: false }) },
+            props: { link: link({ url: 'mailto:info@example.test', external: false }), placement: 'before' },
         });
 
         expect(external.text()).toContain('Join our Discord');
@@ -138,15 +138,15 @@ describe('OwnLinkButton', () => {
     });
 
     it('carries its stable id for the statistics', () => {
-        const anchor = mount(OwnLinkButton, { props: { link: link() } }).find('a');
+        const anchor = mount(OwnLinkButton, { props: { link: link(), placement: 'before' } }).find('a');
 
         expect(anchor.attributes('data-link-id')).toBe('link:0b4f8c1e');
     });
 
     it('shows the description and the icon only when it has them', () => {
-        const plain = mount(OwnLinkButton, { props: { link: link() } });
+        const plain = mount(OwnLinkButton, { props: { link: link(), placement: 'before' } });
         const rich = mount(OwnLinkButton, {
-            props: { link: link({ description: 'Chat with the guild', icon: 'discord' }) },
+            props: { link: link({ description: 'Chat with the guild', icon: 'discord' }), placement: 'before' },
         });
 
         expect(plain.find('[data-testid="link-page-link-description"]').exists()).toBe(false);
@@ -159,8 +159,8 @@ describe('OwnLinkButton', () => {
     });
 
     it('is bigger, badged and ringed when featured, and plain otherwise', () => {
-        const plain = mount(OwnLinkButton, { props: { link: link() } }).find('a');
-        const featured = mount(OwnLinkButton, { props: { link: link({ featured: true }) } });
+        const plain = mount(OwnLinkButton, { props: { link: link(), placement: 'before' } }).find('a');
+        const featured = mount(OwnLinkButton, { props: { link: link({ featured: true }), placement: 'before' } });
 
         expect(plain.classes()).toContain('link-page-button');
         expect(plain.classes()).not.toContain('link-page-button--featured');
@@ -172,7 +172,7 @@ describe('OwnLinkButton', () => {
     });
 
     it('reaches the 44 px touch target even without a description', () => {
-        const classes = mount(OwnLinkButton, { props: { link: link() } })
+        const classes = mount(OwnLinkButton, { props: { link: link(), placement: 'before' } })
             .find('a')
             .classes();
 
@@ -183,7 +183,7 @@ describe('OwnLinkButton', () => {
 
 describe('SocialRow', () => {
     it('draws nothing without networks', () => {
-        const wrapper = mount(SocialRow, { props: { links: [] } });
+        const wrapper = mount(SocialRow, { props: { links: [], position: 'top' } });
 
         expect(wrapper.find('nav').exists()).toBe(false);
     });
@@ -202,6 +202,7 @@ describe('SocialRow', () => {
                         external: false,
                     }),
                 ],
+                position: 'top',
             },
         });
 
@@ -261,7 +262,7 @@ describe('the icon set', () => {
 
     it('draws nothing instead of failing for a name it does not know', () => {
         const wrapper = mount(OwnLinkButton, {
-            props: { link: link({ icon: 'myspace' as LinkPageIconName }) },
+            props: { link: link({ icon: 'myspace' as LinkPageIconName }), placement: 'before' },
         });
 
         expect(wrapper.find('svg').exists()).toBe(false);

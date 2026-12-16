@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace Modules\LinkPage;
 
+use App\Application\Analytics\DTOs\UsageEventDefinitionDTO;
+use App\Application\Analytics\DTOs\UsagePropertyDTO;
 use App\Application\Media\Contracts\MediaUsageSourceInterface;
 use App\Application\Modules\DTOs\ModuleRouteDTO;
 use App\Application\Modules\DTOs\PagePrefixDTO;
 use App\Application\Modules\DTOs\PermissionDTO;
+use App\Domain\Analytics\Enums\UsageEventSource;
 use App\Infrastructure\Media\Observers\RefreshMediaUsagesObserver;
 use App\Modules\ModuleServiceProvider;
 use Filament\Pages\Page;
@@ -29,6 +32,7 @@ use Modules\LinkPage\Application\Contracts\QrScanRecorderInterface;
 use Modules\LinkPage\Application\Contracts\SiteSocialProfilesInterface;
 use Modules\LinkPage\Application\Contracts\StatsLabelsInterface;
 use Modules\LinkPage\Console\Commands\PruneStatsCommand;
+use Modules\LinkPage\Domain\Enums\ClickTargetType;
 use Modules\LinkPage\Filament\Media\Sources\QrLogoMediaSource;
 use Modules\LinkPage\Filament\Media\Sources\SettingsMediaSource;
 use Modules\LinkPage\Filament\Pages\LinkPageSettingsPage;
@@ -105,6 +109,24 @@ final class LinkPageServiceProvider extends ModuleServiceProvider
         $this->callAfterResolving(Schedule::class, static function (Schedule $schedule): void {
             $schedule->command('link-page:prune-stats')->dailyAt('03:40')->withoutOverlapping(10);
         });
+    }
+
+    /**
+     * What the module reports to the site's usage analytics. Never an id, an address or a code:
+     * only the kind of thing clicked and where it sits, and that a QR scan was counted.
+     *
+     * @return list<UsageEventDefinitionDTO>
+     */
+    public function registerUsageEvents(): array
+    {
+        return [
+            // Sent by the page's own click counter (its beacon has no session), so from the browser
+            new UsageEventDefinitionDTO('link-page.link.clicked', 'Clic en la página de enlaces', [
+                'target' => UsagePropertyDTO::choice(ClickTargetType::class),
+                'position' => UsagePropertyDTO::choice(['before', 'after', 'top', 'bottom', 'na']),
+            ], UsageEventSource::Browser),
+            new UsageEventDefinitionDTO('link-page.qr.visited', 'Escaneo del QR', []),
+        ];
     }
 
     /**

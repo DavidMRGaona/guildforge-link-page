@@ -1,4 +1,5 @@
 import { onBeforeUnmount, onMounted } from 'vue';
+import { trackUsage } from '@/utils/analytics';
 import type { LinkPageStats } from '../types/linkPage';
 
 /** The wrapper of the core calendar: its entries carry no id, so they count by address. */
@@ -7,7 +8,31 @@ const CALENDAR_SELECTOR = '.link-page__calendar a[href]';
 /** A second click on the same thing this soon is the same click (a double tap). */
 export const REPEAT_MS = 2000;
 
-type Beacon = { type: 'visit' } | { type: 'click'; id: string; url?: string };
+type Beacon =
+    | { type: 'visit' }
+    | { type: 'click'; id: string; url?: string; position?: string | undefined };
+
+/** What `link-page.link.clicked` may say about a click: the kinds and places it declares. */
+const TARGETS = ['link', 'social', 'event', 'featured', 'calendar', 'home', 'notice'];
+const POSITIONS = ['before', 'after', 'top', 'bottom'];
+
+/**
+ * The usage event of a click (analytics): only the kind of thing (the prefix of its id) and the
+ * place it sits in, never the id behind the prefix nor an address. The browser may navigate
+ * away right after; Umami's tracker sends with `fetch(…, { keepalive: true })`, which survives it.
+ */
+function trackClick(beacon: Beacon & { type: 'click' }): void {
+    const target = beacon.id.split(':', 1)[0] ?? '';
+    if (!TARGETS.includes(target)) {
+        return;
+    }
+
+    const position = beacon.position ?? '';
+    trackUsage('link-page.link.clicked', {
+        target,
+        position: POSITIONS.includes(position) ? position : 'na',
+    });
+}
 
 interface NavigatorWithWebdriver {
     webdriver?: boolean;
@@ -66,7 +91,7 @@ export function useLinkPageStats(stats: LinkPageStats): void {
 
         const marked = target.closest<HTMLElement>('[data-link-id]');
         if (marked?.dataset.linkId) {
-            return { type: 'click', id: marked.dataset.linkId };
+            return { type: 'click', id: marked.dataset.linkId, position: marked.dataset.linkPosition };
         }
 
         const entry = target.closest<HTMLAnchorElement>(CALENDAR_SELECTOR);
@@ -95,6 +120,7 @@ export function useLinkPageStats(stats: LinkPageStats): void {
             return;
         }
         lastSent.set(key, now);
+        trackClick(beacon);
         send(beacon);
     };
 

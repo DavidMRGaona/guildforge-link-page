@@ -232,7 +232,12 @@ function formatStart(event: LinkPageEvent): string | null {
                 >
                     {{ intro }}
                 </p>
-                <SocialRow v-if="social.position === 'top'" :links="social.links" class="mt-1" />
+                <SocialRow
+                    v-if="social.position === 'top'"
+                    :links="social.links"
+                    position="top"
+                    class="mt-1"
+                />
             </header>
 
             <FeaturedEvent v-if="featured" :featured="featured" :server-now="serverNow" />
@@ -244,7 +249,7 @@ function formatStart(event: LinkPageEvent): string | null {
             >
                 <ul class="flex list-none flex-col gap-3 p-0">
                     <li v-for="link in links.before" :key="link.linkId">
-                        <OwnLinkButton :link="link" />
+                        <OwnLinkButton :link="link" placement="before" />
                     </li>
                 </ul>
             </section>
@@ -294,7 +299,7 @@ function formatStart(event: LinkPageEvent): string | null {
             >
                 <ul class="flex list-none flex-col gap-3 p-0">
                     <li v-for="link in links.after" :key="link.linkId">
-                        <OwnLinkButton :link="link" />
+                        <OwnLinkButton :link="link" placement="after" />
                     </li>
                 </ul>
             </section>
@@ -328,7 +333,7 @@ function formatStart(event: LinkPageEvent): string | null {
                 :index="placed.index"
             />
 
-            <SocialRow v-if="social.position === 'bottom'" :links="social.links" />
+            <SocialRow v-if="social.position === 'bottom'" :links="social.links" position="bottom" />
 
             <footer class="text-center">
                 <a
