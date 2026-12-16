@@ -24,6 +24,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 use Modules\LinkPage\Domain\Enums\LinkIcon;
 use Modules\LinkPage\Domain\Enums\LinkPlacement;
 use Modules\LinkPage\Domain\Enums\LinkVisibility;
@@ -46,6 +47,30 @@ final class LinkResource extends BaseResource
     protected static ?int $navigationSort = 50;
 
     protected static ?string $slug = 'link-page-links';
+
+    protected static ?string $recordTitleAttribute = 'title';
+
+    /**
+     * The list searches title and address, so the panel search does too.
+     *
+     * @return array<int, string>
+     */
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['title', 'url'];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function getGlobalSearchResultDetails(Model $record): array
+    {
+        if (! $record instanceof LinkModel) {
+            return [];
+        }
+
+        return [__('link-page::messages.links.fields.url') => $record->url];
+    }
 
     public static function getNavigationGroup(): string
     {
