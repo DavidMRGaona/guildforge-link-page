@@ -271,7 +271,7 @@ describe('LinkPage statistics', () => {
                 linkId: 'social:0199f3a2-7b1c-7d4e-9a10-3c5b2e8f6d99',
                 network: 'instagram',
                 label: 'Instagram',
-                url: 'https://instagram.example/guild',
+                url: 'mailto:social@example.test',
                 icon: 'instagram',
                 external: true,
             },

@@ -9,8 +9,7 @@ const CALENDAR_SELECTOR = '.link-page__calendar a[href]';
 export const REPEAT_MS = 2000;
 
 type Beacon =
-    | { type: 'visit' }
-    | { type: 'click'; id: string; url?: string; position?: string | undefined };
+    { type: 'visit' } | { type: 'click'; id: string; url?: string; position?: string | undefined };
 
 /** What `link-page.link.clicked` may say about a click: the kinds and places it declares. */
 const TARGETS = ['link', 'social', 'event', 'featured', 'calendar', 'home', 'notice'];
