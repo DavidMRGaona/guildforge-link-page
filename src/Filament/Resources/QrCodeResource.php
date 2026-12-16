@@ -96,6 +96,8 @@ final class QrCodeResource extends BaseResource
 
     protected static ?string $slug = 'link-page-qr-codes';
 
+    protected static ?string $recordTitleAttribute = 'name';
+
     public static function getNavigationGroup(): string
     {
         return PanelNavigationGroup::Site->getLabel();
