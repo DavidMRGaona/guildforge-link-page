@@ -7,7 +7,7 @@ import type { LinkPageSocialLink } from '../types/linkPage';
  * The row of social icons. Each one is a 44 px touch target with the page's button style, and
  * its accessible name is the network (plus the new-tab notice for web addresses).
  */
-defineProps<{ links: LinkPageSocialLink[] }>();
+defineProps<{ links: LinkPageSocialLink[]; position: 'top' | 'bottom' }>();
 
 const { t } = useI18n();
 </script>
@@ -21,6 +21,7 @@ const { t } = useI18n();
                     :target="link.external ? '_blank' : undefined"
                     :rel="link.external ? 'noopener noreferrer' : undefined"
                     :data-link-id="link.linkId"
+                    :data-link-position="position"
                     class="link-page-button link-page-social-button inline-flex size-11 items-center justify-center"
                     data-testid="link-page-social-link"
                 >

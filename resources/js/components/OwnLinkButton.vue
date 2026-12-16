@@ -8,7 +8,7 @@ import type { LinkPageLink } from '../types/linkPage';
  * and colours (`link-page-button`); a featured one is bigger and gets a soft ring that stays
  * still for visitors who prefer less motion.
  */
-defineProps<{ link: LinkPageLink }>();
+defineProps<{ link: LinkPageLink; placement: 'before' | 'after' }>();
 
 const { t } = useI18n();
 </script>
@@ -19,6 +19,7 @@ const { t } = useI18n();
         :target="link.external ? '_blank' : undefined"
         :rel="link.external ? 'noopener noreferrer' : undefined"
         :data-link-id="link.linkId"
+        :data-link-position="placement"
         :class="[
             'link-page-button flex items-center gap-3 px-4',
             link.featured ? 'link-page-button--featured min-h-20 py-4 text-lg' : 'min-h-14 py-3',
