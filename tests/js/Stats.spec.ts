@@ -282,7 +282,7 @@ describe('LinkPage statistics', () => {
         }
 
         beforeEach(() => {
-            vi.mocked(trackUsage).mockClear();
+            vi.mocked(trackUsage).mockReset();
         });
 
         it('says which kind of thing was clicked and where it sits, never which one', async () => {
@@ -382,6 +382,18 @@ describe('LinkPage statistics', () => {
             await robot.find('[data-link-id="home"]').trigger('click');
 
             expect(trackUsage).not.toHaveBeenCalled();
+        });
+
+        it("still sends the module's own beacon when the usage event throws", async () => {
+            vi.mocked(trackUsage).mockImplementation(() => {
+                throw new Error('analytics broke');
+            });
+            const wrapper = mount(Show, { props: props(), attachTo: document.body });
+            beacon.mockClear();
+
+            await wrapper.find('[data-link-id="home"]').trigger('click');
+
+            expect(sent(beacon)).toEqual([{ type: 'click', id: 'home' }]);
         });
 
         it('does not send an id of a kind it does not know', async () => {

@@ -18,9 +18,18 @@ const POSITIONS = ['before', 'after', 'top', 'bottom'];
 /**
  * The usage event of a click (analytics): only the kind of thing (the prefix of its id) and the
  * place it sits in, never the id behind the prefix nor an address. The browser may navigate
- * away right after; Umami's tracker sends with `fetch(…, { keepalive: true })`, which survives it.
+ * away right after, and the core's tracker queues each event behind earlier ones, so a click soon
+ * after load may be lost (DavidMRGaona/GuildForge#990).
  */
 function trackClick(beacon: Beacon & { type: 'click' }): void {
+    try {
+        reportClick(beacon);
+    } catch {
+        // Usage analytics never gets in the way of the page
+    }
+}
+
+function reportClick(beacon: Beacon & { type: 'click' }): void {
     const target = beacon.id.split(':', 1)[0] ?? '';
     if (!TARGETS.includes(target)) {
         return;
@@ -123,8 +132,9 @@ export function useLinkPageStats(stats: LinkPageStats): void {
             return;
         }
         lastSent.set(key, now);
-        trackClick(beacon);
+        // The module's own count first: analytics can never cost it
         send(beacon);
+        trackClick(beacon);
     };
 
     onMounted(() => {
