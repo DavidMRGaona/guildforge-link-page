@@ -4,7 +4,7 @@ import { trackUsage } from '@/utils/analytics';
 import { mount } from '@vue/test-utils';
 import Show from '../../resources/js/pages/LinkPage/Show.vue';
 import { REPEAT_MS } from '../../resources/js/composables/useLinkPageStats';
-import type { LinkPageProps } from '../../resources/js/types/linkPage';
+import type { LinkPageProps, LinkPageSocialLink } from '../../resources/js/types/linkPage';
 
 // The core calendar renders its entries as links to their pages; the stand-in renders one
 vi.mock('@/components/calendar/ModuleEventCalendar.vue', async () => {
@@ -266,7 +266,7 @@ describe('LinkPage statistics', () => {
     });
 
     describe('usage events', () => {
-        const SOCIAL = [
+        const SOCIAL: LinkPageSocialLink[] = [
             {
                 linkId: 'social:0199f3a2-7b1c-7d4e-9a10-3c5b2e8f6d99',
                 network: 'instagram',
@@ -291,7 +291,10 @@ describe('LinkPage statistics', () => {
                 props: props({
                     links: {
                         before: base.links.before,
-                        after: base.links.before.map((link) => ({ ...link, linkId: 'link:after-one' })),
+                        after: base.links.before.map((link) => ({
+                            ...link,
+                            linkId: 'link:after-one',
+                        })),
                     },
                     social: { position: 'top', links: SOCIAL },
                 }),
@@ -343,7 +346,9 @@ describe('LinkPage statistics', () => {
             await wrapper.find('[data-testid="calendar-entry-title"]').trigger('click');
 
             const everything = JSON.stringify(vi.mocked(trackUsage).mock.calls);
-            expect(everything).not.toMatch(/0199f3a2|event-1|event-9|example\.test|discord|http|boardgames/i);
+            expect(everything).not.toMatch(
+                /0199f3a2|event-1|event-9|example\.test|discord|http|boardgames/i
+            );
             for (const [, data] of vi.mocked(trackUsage).mock.calls) {
                 expect(Object.keys(data ?? {}).sort()).toEqual(['position', 'target']);
             }

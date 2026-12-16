@@ -333,7 +333,11 @@ function formatStart(event: LinkPageEvent): string | null {
                 :index="placed.index"
             />
 
-            <SocialRow v-if="social.position === 'bottom'" :links="social.links" position="bottom" />
+            <SocialRow
+                v-if="social.position === 'bottom'"
+                :links="social.links"
+                position="bottom"
+            />
 
             <footer class="text-center">
                 <a

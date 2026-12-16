@@ -129,7 +129,10 @@ describe('OwnLinkButton', () => {
     it('is named by its title and says it opens a new tab, only when it does', () => {
         const external = mount(OwnLinkButton, { props: { link: link(), placement: 'before' } });
         const mail = mount(OwnLinkButton, {
-            props: { link: link({ url: 'mailto:info@example.test', external: false }), placement: 'before' },
+            props: {
+                link: link({ url: 'mailto:info@example.test', external: false }),
+                placement: 'before',
+            },
         });
 
         expect(external.text()).toContain('Join our Discord');
@@ -138,7 +141,9 @@ describe('OwnLinkButton', () => {
     });
 
     it('carries its stable id for the statistics', () => {
-        const anchor = mount(OwnLinkButton, { props: { link: link(), placement: 'before' } }).find('a');
+        const anchor = mount(OwnLinkButton, { props: { link: link(), placement: 'before' } }).find(
+            'a'
+        );
 
         expect(anchor.attributes('data-link-id')).toBe('link:0b4f8c1e');
     });
@@ -146,7 +151,10 @@ describe('OwnLinkButton', () => {
     it('shows the description and the icon only when it has them', () => {
         const plain = mount(OwnLinkButton, { props: { link: link(), placement: 'before' } });
         const rich = mount(OwnLinkButton, {
-            props: { link: link({ description: 'Chat with the guild', icon: 'discord' }), placement: 'before' },
+            props: {
+                link: link({ description: 'Chat with the guild', icon: 'discord' }),
+                placement: 'before',
+            },
         });
 
         expect(plain.find('[data-testid="link-page-link-description"]').exists()).toBe(false);
@@ -159,8 +167,12 @@ describe('OwnLinkButton', () => {
     });
 
     it('is bigger, badged and ringed when featured, and plain otherwise', () => {
-        const plain = mount(OwnLinkButton, { props: { link: link(), placement: 'before' } }).find('a');
-        const featured = mount(OwnLinkButton, { props: { link: link({ featured: true }), placement: 'before' } });
+        const plain = mount(OwnLinkButton, { props: { link: link(), placement: 'before' } }).find(
+            'a'
+        );
+        const featured = mount(OwnLinkButton, {
+            props: { link: link({ featured: true }), placement: 'before' },
+        });
 
         expect(plain.classes()).toContain('link-page-button');
         expect(plain.classes()).not.toContain('link-page-button--featured');

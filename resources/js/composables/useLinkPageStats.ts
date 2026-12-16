@@ -91,7 +91,11 @@ export function useLinkPageStats(stats: LinkPageStats): void {
 
         const marked = target.closest<HTMLElement>('[data-link-id]');
         if (marked?.dataset.linkId) {
-            return { type: 'click', id: marked.dataset.linkId, position: marked.dataset.linkPosition };
+            return {
+                type: 'click',
+                id: marked.dataset.linkId,
+                position: marked.dataset.linkPosition,
+            };
         }
 
         const entry = target.closest<HTMLAnchorElement>(CALENDAR_SELECTOR);
