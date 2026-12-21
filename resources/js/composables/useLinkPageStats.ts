@@ -12,7 +12,7 @@ type Beacon =
     { type: 'visit' } | { type: 'click'; id: string; url?: string; position?: string | undefined };
 
 /** What `link-page.link.clicked` may say about a click: the kinds and places it declares. */
-const TARGETS = ['link', 'social', 'event', 'featured', 'calendar', 'home', 'notice'];
+const TARGETS = ['link', 'social', 'event', 'featured', 'calendar', 'home', 'notice', 'legal'];
 const POSITIONS = ['before', 'after', 'top', 'bottom'];
 
 /**

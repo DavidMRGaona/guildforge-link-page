@@ -100,6 +100,7 @@ function props(overrides: Partial<LinkPageProps> = {}): LinkPageProps {
         },
         stats: { endpoint: '/api/link-page/stats', enabled: false },
         blocks: [],
+        legal: [],
         ...overrides,
     };
 }

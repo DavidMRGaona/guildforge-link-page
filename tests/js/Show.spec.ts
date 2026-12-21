@@ -133,6 +133,7 @@ function props(overrides: Partial<LinkPageProps> = {}): LinkPageProps {
         },
         stats: { endpoint: '/api/link-page/stats', enabled: false },
         blocks: [],
+        legal: [],
         ...overrides,
     };
 }
@@ -313,6 +314,49 @@ describe('LinkPage/Show', () => {
         const home = wrapper.find('footer a');
         expect(home.attributes('href')).toBe('https://example.test');
         expect(home.text()).toBe('Ir a la web de Example guild');
+    });
+
+    it('lists the published legal pages under the site link, in a navigation of their own', () => {
+        const wrapper = mount(Show, {
+            props: props({
+                legal: [
+                    {
+                        linkId: 'legal:politica-de-privacidad',
+                        title: 'Política de privacidad',
+                        url: 'https://example.test/politica-de-privacidad',
+                    },
+                    {
+                        linkId: 'legal:aviso-legal',
+                        title: 'Aviso legal',
+                        url: 'https://example.test/aviso-legal',
+                    },
+                ],
+            }),
+        });
+
+        const nav = wrapper.find('footer nav');
+        expect(nav.attributes('aria-label')).toBe('Información legal');
+        const links = nav.findAll('a');
+        expect(links.map((link) => link.text())).toEqual(['Política de privacidad', 'Aviso legal']);
+        expect(links.map((link) => link.attributes('href'))).toEqual([
+            'https://example.test/politica-de-privacidad',
+            'https://example.test/aviso-legal',
+        ]);
+        expect(links.map((link) => link.attributes('data-link-id'))).toEqual([
+            'legal:politica-de-privacidad',
+            'legal:aviso-legal',
+        ]);
+        // Same tab, like the site link: they are pages of the same site
+        expect(links.every((link) => link.attributes('target') === undefined)).toBe(true);
+
+        const footerLinks = wrapper.findAll('footer a');
+        expect(footerLinks[0]?.attributes('data-link-id')).toBe('home');
+    });
+
+    it('draws no legal navigation when no legal page is published', () => {
+        const wrapper = mount(Show, { props: props() });
+
+        expect(wrapper.find('footer nav').exists()).toBe(false);
     });
 });
 

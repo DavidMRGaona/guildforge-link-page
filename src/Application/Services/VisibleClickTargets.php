@@ -7,6 +7,7 @@ namespace Modules\LinkPage\Application\Services;
 use Modules\LinkPage\Application\Contracts\CalendarClickTargetsInterface;
 use Modules\LinkPage\Application\Contracts\LinkPageLinksInterface;
 use Modules\LinkPage\Application\Contracts\LinkPageSettingsInterface;
+use Modules\LinkPage\Application\Contracts\SiteLegalPagesInterface;
 use Modules\LinkPage\Application\DTOs\FeaturedEventDTO;
 use Modules\LinkPage\Application\DTOs\LinkPageEventDTO;
 use Modules\LinkPage\Application\DTOs\LinkPageLinkDTO;
@@ -32,6 +33,7 @@ final readonly class VisibleClickTargets
         private FeaturedEventService $featured,
         private NoticeService $notices,
         private CalendarClickTargetsInterface $calendar,
+        private SiteLegalPagesInterface $legalPages,
     ) {}
 
     public function resolve(string $id, ?string $url = null): ?ClickTarget
@@ -52,6 +54,7 @@ final readonly class VisibleClickTargets
             ClickTargetType::Event => in_array($target->reference, array_map(fn (LinkPageEventDTO $event): string => strtolower($event->id), $this->eventButtons()), true),
             ClickTargetType::Featured => strtolower($this->featured->current()->id ?? '') === $target->reference,
             ClickTargetType::Notice => $this->notices->current()?->link instanceof NoticeLink,
+            ClickTargetType::Legal => array_key_exists($target->reference, $this->legalPages->published()),
             // Calendar entries are only known by their address
             ClickTargetType::Calendar => false,
         };

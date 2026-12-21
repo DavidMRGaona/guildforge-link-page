@@ -14,6 +14,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Modules\LinkPage\Application\Contracts\LinkPageLinksInterface;
 use Modules\LinkPage\Application\Contracts\LinkPageSettingsInterface;
+use Modules\LinkPage\Application\Contracts\SiteLegalPagesInterface;
 use Modules\LinkPage\Application\DTOs\FeaturedEventDTO;
 use Modules\LinkPage\Application\DTOs\LinkPageEventDTO;
 use Modules\LinkPage\Application\DTOs\LinkPageLinkDTO;
@@ -44,6 +45,7 @@ final readonly class LinkPageController
         private FeaturedEventService $featuredEvent,
         private HighlightsPresenter $highlights,
         private AuthorizationServiceInterface $authorization,
+        private SiteLegalPagesInterface $legalPages,
     ) {}
 
     public function __invoke(Request $request): Response
@@ -87,6 +89,8 @@ final readonly class LinkPageController
             // The core builds the addresses (feed, webcal, Google, Outlook): the module never does
             'calendarFeed' => $this->calendarFeed->subscriptionLinks()->toArray(),
             'homeUrl' => url('/'),
+            // The site footer is not drawn here, so the published legal pages come with the page (link-page#64)
+            'legal' => $this->legalProps(),
             'seo' => $card['seo'],
             'share' => $card['share'],
             'stats' => [
@@ -95,6 +99,23 @@ final readonly class LinkPageController
                 'enabled' => ! $this->hasPanelAccess($request),
             ],
         ]);
+    }
+
+    /**
+     * @return list<array{linkId: string, title: string, url: string}>
+     */
+    private function legalProps(): array
+    {
+        $links = [];
+        foreach ($this->legalPages->published() as $slug => $title) {
+            $links[] = [
+                'linkId' => 'legal:'.$slug,
+                'title' => $title,
+                'url' => route('legal.show', ['slug' => $slug]),
+            ];
+        }
+
+        return $links;
     }
 
     private function hasPanelAccess(Request $request): bool

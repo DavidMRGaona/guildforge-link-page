@@ -12,8 +12,8 @@ use Modules\LinkPage\Domain\Enums\SocialNetwork;
  * Something on the page whose clicks are counted, by the id that never changes:
  * `link:<uuid>` (own link), `social:<network>`, `event:<uuid>` (event button),
  * `featured:<uuid>` (the featured event), `home` (the link to the site), `notice` (the link of
- * the notice) and `calendar:<source>:<id>` (an entry opened from the calendar). It names what
- * was clicked, never who clicked it.
+ * the notice), `legal:<slug>` (a legal page of the site) and `calendar:<source>:<id>` (an entry
+ * opened from the calendar). It names what was clicked, never who clicked it.
  */
 final readonly class ClickTarget
 {
@@ -23,6 +23,11 @@ final readonly class ClickTarget
 
     /** Calendar sources and their ids: plain slugs and keys, nothing markup could hide in. */
     private const string CALENDAR_PART = '[a-z0-9][a-z0-9._-]{0,47}';
+
+    /** A legal page's slug as the site's routes write it: lower-case words joined by single hyphens. */
+    private const string LEGAL_SLUG = '[a-z0-9]+(?:-[a-z0-9]+)*';
+
+    private const int LEGAL_SLUG_MAX_LENGTH = 48;
 
     private function __construct(
         public ClickTargetType $type,
@@ -47,6 +52,10 @@ final readonly class ClickTarget
             return new self(ClickTargetType::Social, $matches[1]);
         }
 
+        if (preg_match('/^legal:('.self::LEGAL_SLUG.')\z/', $value, $matches) === 1 && strlen($matches[1]) <= self::LEGAL_SLUG_MAX_LENGTH) {
+            return new self(ClickTargetType::Legal, $matches[1]);
+        }
+
         if (preg_match('/^calendar:('.self::CALENDAR_PART.'):('.self::CALENDAR_PART.')\z/i', $value, $matches) === 1) {
             return new self(ClickTargetType::Calendar, $matches[1].':'.$matches[2]);
         }
@@ -68,6 +77,14 @@ final readonly class ClickTarget
     public static function calendar(string $sourceType, string $id): self
     {
         return self::tryCalendar($sourceType, $id) ?? throw new LogicException('The calendar entry has no usable id.');
+    }
+
+    /**
+     * A legal page of the site, or null when its slug cannot be part of an id.
+     */
+    public static function tryLegal(string $slug): ?self
+    {
+        return self::tryFrom('legal:'.$slug);
     }
 
     public static function home(): self

@@ -45,6 +45,16 @@ final class ClickTargetTest extends TestCase
         $this->assertSame(ClickTargetType::Notice, $notice->type);
     }
 
+    public function test_a_legal_page_is_read_with_its_slug(): void
+    {
+        $target = ClickTarget::tryFrom('legal:politica-de-privacidad');
+
+        $this->assertNotNull($target);
+        $this->assertSame(ClickTargetType::Legal, $target->type);
+        $this->assertSame('politica-de-privacidad', $target->reference);
+        $this->assertSame('legal:politica-de-privacidad', $target->value());
+    }
+
     public function test_a_calendar_entry_keeps_its_source_and_id(): void
     {
         $target = ClickTarget::calendar('game-tables', '42');
@@ -83,6 +93,14 @@ final class ClickTargetTest extends TestCase
         yield 'link with a trailing newline' => ['link:'.self::UUID."\n"];
         yield 'social with a trailing newline' => ["social:instagram\n"];
         yield 'calendar with a trailing newline' => ["calendar:event:42\n"];
+        yield 'legal without slug' => ['legal:'];
+        yield 'legal without reference' => ['legal'];
+        yield 'legal in capitals' => ['legal:Aviso-Legal'];
+        yield 'legal with odd characters' => ['legal:aviso/../legal'];
+        yield 'legal with a leading hyphen' => ['legal:-aviso'];
+        yield 'legal with a doubled hyphen' => ['legal:aviso--legal'];
+        yield 'legal with a trailing newline' => ["legal:aviso-legal\n"];
+        yield 'legal too long' => ['legal:'.str_repeat('a', 49)];
         yield 'too long' => ['calendar:event:'.str_repeat('a', 200)];
     }
 }
