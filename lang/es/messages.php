@@ -488,6 +488,7 @@ return [
         'calendar_entry' => 'Entrada del calendario',
         'home' => 'Ir a la web',
         'notice_link' => 'Enlace del aviso',
+        'legal_unpublished' => 'Página legal sin publicar',
         'empty' => 'Todavía no hay datos en este periodo',
         'target_types' => [
             'link' => 'Enlace',
@@ -497,6 +498,7 @@ return [
             'calendar' => 'Calendario',
             'home' => 'Web',
             'notice' => 'Aviso',
+            'legal' => 'Página legal',
         ],
         'settings' => [
             'section' => 'Estadísticas',

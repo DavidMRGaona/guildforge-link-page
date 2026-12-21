@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\LinkPage\Tests\Feature\Http;
 
+use App\Application\Services\LegalPageServiceInterface;
 use App\Application\Services\SettingsServiceInterface;
 use App\Infrastructure\Persistence\Eloquent\Models\EventModel;
 use App\Infrastructure\Persistence\Eloquent\Models\UserModel;
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Testing\TestResponse;
 use Modules\LinkPage\Infrastructure\Stats\TrafficFilter;
 use Modules\LinkPage\Tests\Support\CreatesLinks;
+use Modules\LinkPage\Tests\Support\FakeLegalPages;
 use Tests\Support\Modules\ModuleTestCase;
 
 /**
@@ -140,6 +142,31 @@ final class StatsBeaconTest extends ModuleTestCase
         $this->beacon(['type' => 'click', 'id' => 'home'])->assertNoContent();
 
         $this->assertSame(1, $this->storedCount('click', 'home'));
+    }
+
+    public function test_a_legal_link_counts_only_while_that_page_is_published(): void
+    {
+        $legal = new FakeLegalPages(['aviso-legal' => 'Aviso legal']);
+        $this->app->instance(LegalPageServiceInterface::class, $legal);
+
+        $this->beacon(['type' => 'click', 'id' => 'legal:aviso-legal'])->assertNoContent();
+        $this->beacon(['type' => 'click', 'id' => 'legal:politica-de-privacidad'])->assertUnprocessable();
+
+        $legal->publish([]);
+        $this->travel(1)->minutes();
+        $this->beacon(['type' => 'click', 'id' => 'legal:aviso-legal'])->assertUnprocessable();
+
+        $this->assertSame(1, $this->storedCount('click', 'legal:aviso-legal'));
+        $this->assertSame(0, $this->storedCount('click', 'legal:politica-de-privacidad'));
+    }
+
+    public function test_a_legal_link_counts_nothing_when_the_legal_pages_cannot_be_read(): void
+    {
+        $this->app->instance(LegalPageServiceInterface::class, new FakeLegalPages(fails: true));
+
+        $this->beacon(['type' => 'click', 'id' => 'legal:aviso-legal'])->assertUnprocessable();
+
+        $this->assertSame(0, $this->storedCount('click', 'legal:aviso-legal'));
     }
 
     public function test_an_entry_of_the_calendar_counts_by_the_address_it_opens(): void

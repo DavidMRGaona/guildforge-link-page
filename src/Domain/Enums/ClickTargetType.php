@@ -20,6 +20,7 @@ enum ClickTargetType: string
     case Calendar = 'calendar';
     case Home = 'home';
     case Notice = 'notice';
+    case Legal = 'legal';
 
     protected static function translationGroup(): string
     {

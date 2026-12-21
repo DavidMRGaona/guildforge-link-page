@@ -5,8 +5,8 @@ summary: Enciende la página de enlaces, elige qué eventos, bloques y calendari
 category: content
 audience: panel
 order: 86
-keywords: [página de enlaces, enlaces, linktree, bio, qr, /enlaces, ajustes, configurar, presentación, próximos eventos, eventos fijados, eventos escondidos, calendario, bloques, posición de los bloques, boletín, suscripción, tarjeta, compartir, whatsapp, telegram, buscadores, apagar la página]
-related: [link-page.panel.appearance, link-page.panel.notice-and-featured-event, link-page.panel.links-and-socials, link-page.panel.qr-codes, link-page.panel.stats]
+keywords: [página de enlaces, páginas legales, aviso legal, política de privacidad, política de cookies, enlaces, linktree, bio, qr, /enlaces, ajustes, configurar, presentación, próximos eventos, eventos fijados, eventos escondidos, calendario, bloques, posición de los bloques, boletín, suscripción, tarjeta, compartir, whatsapp, telegram, buscadores, apagar la página]
+related: [core.panel.legal-pages, link-page.panel.appearance, link-page.panel.notice-and-featured-event, link-page.panel.links-and-socials, link-page.panel.qr-codes, link-page.panel.stats]
 conditions:
   permissions:
     all: ['link-page:settings.manage']
@@ -22,6 +22,14 @@ Todo se configura en una sola pantalla. En el menú lateral, abre **Sistema**, e
 En la sección **Página** está el interruptor **Página activa**. Apagado, la dirección `/enlaces` responde «Página no encontrada». Los códigos QR ya impresos siguen funcionando: en ese caso llevan a la portada de la web en lugar de a un error.
 
 En **Texto de presentación** escribes unas líneas que salen debajo del nombre del sitio (hasta 500 caracteres). Déjalo vacío si no quieres ninguna.
+
+## Las páginas legales, al final
+
+Debajo del enlace **Ir a la web de…**, al final de la página, salen los enlaces a las páginas legales que {{site_name}} tenga publicadas: aviso legal, política de privacidad, política de cookies y términos y condiciones, en el mismo orden que en el pie de la web.
+
+Quien llega por un QR no ve el pie de la web, y estas páginas tienen que estar siempre a mano, sobre todo si un bloque pide datos (la suscripción al boletín, por ejemplo). Por eso no hay interruptor para quitarlas. Para que una salga o deje de salir, publícala o retírala en **Sitio web → Páginas legales**: la página de enlaces lo sigue sola.
+
+La página no muestra el aviso de cookies porque no guarda ninguna que lo necesite.
 
 ## Qué eventos salen
 

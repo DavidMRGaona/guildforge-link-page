@@ -69,6 +69,13 @@ export interface LinkPageSocialLink {
 
 export type LinkPageSocialPosition = 'top' | 'bottom';
 
+/** A legal page the site published (link-page#64); `linkId` is `legal:<slug>`. */
+export interface LinkPageLegalLink {
+    linkId: string;
+    title: string;
+    url: string;
+}
+
 /** One event button: a published core event, its dates in ISO 8601 with the display offset. */
 export interface LinkPageEvent {
     id: string;
@@ -216,6 +223,8 @@ export interface LinkPageProps {
     calendar: LinkPageCalendar;
     calendarFeed: LinkPageCalendarFeed;
     homeUrl: string;
+    /** The published legal pages in the site's order: the page has no site footer to carry them. */
+    legal: LinkPageLegalLink[];
     share: LinkPageShare;
     stats: LinkPageStats;
 }

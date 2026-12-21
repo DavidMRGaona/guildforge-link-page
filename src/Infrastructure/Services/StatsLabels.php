@@ -7,6 +7,7 @@ namespace Modules\LinkPage\Infrastructure\Services;
 use App\Application\Calendar\Services\CalendarAggregatorServiceInterface;
 use App\Application\Services\EventQueryServiceInterface;
 use Illuminate\Support\Str;
+use Modules\LinkPage\Application\Contracts\SiteLegalPagesInterface;
 use Modules\LinkPage\Application\Contracts\StatsLabelsInterface;
 use Modules\LinkPage\Domain\Enums\ClickTargetType;
 use Modules\LinkPage\Domain\ValueObjects\ClickTarget;
@@ -19,6 +20,7 @@ final readonly class StatsLabels implements StatsLabelsInterface
     public function __construct(
         private EventQueryServiceInterface $events,
         private CalendarAggregatorServiceInterface $calendar,
+        private SiteLegalPagesInterface $legalPages,
     ) {}
 
     public function qrCodes(array $qrCodeIds): array
@@ -49,6 +51,7 @@ final readonly class StatsLabels implements StatsLabelsInterface
             }
         }
         $links = $linkIds === [] ? collect() : LinkModel::query()->whereIn('id', $linkIds)->pluck('title', 'id');
+        $legal = $this->legalTitles($targets);
 
         $labels = [];
         foreach ($targets as $target) {
@@ -59,10 +62,29 @@ final readonly class StatsLabels implements StatsLabelsInterface
                 ClickTargetType::Calendar => $this->calendarTitle($target),
                 ClickTargetType::Home => __('link-page::messages.stats.home'),
                 ClickTargetType::Notice => __('link-page::messages.stats.notice_link'),
+                // A page withdrawn since keeps its row: it is named as such, never by a guess
+                ClickTargetType::Legal => $legal[$target->reference] ?? __('link-page::messages.stats.legal_unpublished'),
             };
         }
 
         return $labels;
+    }
+
+    /**
+     * The titles of the legal pages published now, read only when the ranking has one.
+     *
+     * @param  list<ClickTarget>  $targets
+     * @return array<string, string>
+     */
+    private function legalTitles(array $targets): array
+    {
+        foreach ($targets as $target) {
+            if ($target->type === ClickTargetType::Legal) {
+                return $this->legalPages->published();
+            }
+        }
+
+        return [];
     }
 
     private function eventTitle(string $id): string

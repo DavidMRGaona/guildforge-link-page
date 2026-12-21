@@ -110,6 +110,13 @@ function props(overrides: Partial<LinkPageProps> = {}): LinkPageProps {
         share: { url: 'https://example.test/enlaces', title: 'Example guild', text: '' },
         stats: { endpoint: ENDPOINT, enabled: true },
         blocks: [],
+        legal: [
+            {
+                linkId: 'legal:aviso-legal',
+                title: 'Aviso legal',
+                url: 'https://example.test/aviso-legal',
+            },
+        ],
         ...overrides,
     };
 }
@@ -180,11 +187,13 @@ describe('LinkPage statistics', () => {
         await wrapper.find('[data-link-id^="link:"]').trigger('click');
         await wrapper.find('[data-testid="link-page-event"] span').trigger('click');
         await wrapper.find('[data-link-id="home"]').trigger('click');
+        await wrapper.find('[data-link-id="legal:aviso-legal"]').trigger('click');
 
         expect(sent(beacon)).toEqual([
             { type: 'click', id: 'link:0199f3a2-7b1c-7d4e-9a10-3c5b2e8f6d43' },
             { type: 'click', id: 'event:event-1' },
             { type: 'click', id: 'home' },
+            { type: 'click', id: 'legal:aviso-legal' },
         ]);
     });
 
@@ -310,6 +319,7 @@ describe('LinkPage statistics', () => {
             await wrapper.find('[data-testid="calendar-entry-title"]').trigger('click');
             await wrapper.find('[data-link-id="home"]').trigger('click');
             await wrapper.find('[data-link-id="notice"]').trigger('click');
+            await wrapper.find('[data-link-id="legal:aviso-legal"]').trigger('click');
 
             expect(recorded()).toEqual([
                 ['link-page.link.clicked', { target: 'link', position: 'before' }],
@@ -320,6 +330,7 @@ describe('LinkPage statistics', () => {
                 ['link-page.link.clicked', { target: 'calendar', position: 'na' }],
                 ['link-page.link.clicked', { target: 'home', position: 'na' }],
                 ['link-page.link.clicked', { target: 'notice', position: 'na' }],
+                ['link-page.link.clicked', { target: 'legal', position: 'na' }],
             ]);
         });
 

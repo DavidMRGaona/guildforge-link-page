@@ -12,6 +12,7 @@ export default {
         opensInNewTabShort: 'se abre en una pestaña nueva',
         calendar: 'Calendario',
         visitSite: 'Ir a la web de {name}',
+        legal: 'Información legal',
         share: 'Compartir esta página',
         shareCopied: 'Enlace copiado',
         shareCopyFailed: 'No se pudo copiar el enlace. Cópialo de la barra de direcciones.',

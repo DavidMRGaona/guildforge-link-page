@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\LinkPage\Tests\Feature\Filament;
 
+use App\Application\Services\LegalPageServiceInterface;
 use App\Infrastructure\Persistence\Eloquent\Models\UserModel;
 use Carbon\CarbonImmutable;
 use Filament\Tables\Columns\Column;
@@ -19,6 +20,7 @@ use Modules\LinkPage\Filament\Widgets\TopQrCodesWidget;
 use Modules\LinkPage\LinkPageServiceProvider;
 use Modules\LinkPage\Tests\Support\CreatesLinks;
 use Modules\LinkPage\Tests\Support\CreatesQrCodes;
+use Modules\LinkPage\Tests\Support\FakeLegalPages;
 use ReflectionMethod;
 use Tests\Support\Modules\InteractsWithModulePanel;
 use Tests\Support\Modules\ModuleTestCase;
@@ -136,6 +138,20 @@ final class LinkPageStatsPanelTest extends ModuleTestCase
                 'Evento que ya no está', 'Evento', '5',
                 'Entrada del calendario', 'Calendario', '4',
                 'Enlace del aviso', 'Aviso', '3',
+            ]);
+    }
+
+    public function test_the_link_ranking_names_legal_pages_by_their_title_while_published(): void
+    {
+        $this->app->instance(LegalPageServiceInterface::class, new FakeLegalPages(['aviso-legal' => 'Aviso legal']));
+        $this->actingAs($this->userWith(['link-page:stats.view']));
+        $this->seedRow('click', 'legal:aviso-legal', '2026-11-08', 5);
+        $this->seedRow('click', 'legal:politica-de-cookies', '2026-11-08', 2);
+
+        Livewire::test(TopLinksWidget::class)
+            ->assertSeeInOrder([
+                'Aviso legal', 'Página legal', '5',
+                'Página legal sin publicar', 'Página legal', '2',
             ]);
     }
 

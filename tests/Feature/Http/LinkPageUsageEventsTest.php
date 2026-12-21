@@ -68,7 +68,7 @@ final class LinkPageUsageEventsTest extends ModuleTestCase
         $definition = (new LinkPageServiceProvider($this->app))->registerUsageEvents()[0];
 
         $this->assertSame(
-            ['link', 'social', 'event', 'featured', 'calendar', 'home', 'notice'],
+            ['link', 'social', 'event', 'featured', 'calendar', 'home', 'notice', 'legal'],
             $definition->properties['target']->choices,
         );
         $this->assertSame(['before', 'after', 'top', 'bottom', 'na'], $definition->properties['position']->choices);

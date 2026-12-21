@@ -347,6 +347,23 @@ function formatStart(event: LinkPageEvent): string | null {
                 >
                     {{ t('linkPage.visitSite', { name: site.name }) }}
                 </a>
+                <!-- No site footer here: the published legal pages go with the page (link-page#64) -->
+                <nav
+                    v-if="legal.length > 0"
+                    :aria-label="t('linkPage.legal')"
+                    class="mt-2 flex flex-wrap justify-center gap-x-4"
+                    data-testid="link-page-legal"
+                >
+                    <a
+                        v-for="page in legal"
+                        :key="page.linkId"
+                        :href="page.url"
+                        :data-link-id="page.linkId"
+                        class="link-page__link inline-flex min-h-11 items-center text-xs text-base-secondary underline underline-offset-2 hover:text-base-primary"
+                    >
+                        {{ page.title }}
+                    </a>
+                </nav>
             </footer>
         </main>
     </div>
