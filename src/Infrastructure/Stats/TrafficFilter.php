@@ -15,8 +15,11 @@ use Modules\LinkPage\Domain\Enums\StatKind;
  * counts once (double taps, a scanner app that opens the code twice), and one device scanning
  * over and over stops counting.
  *
- * To recognise "the same device" it keeps, in the cache only and for at most a minute, a keyed
- * hash of the address and the agent. Neither the hash nor its parts ever reach the statistics.
+ * To recognise "the same device" it keys cache entries, in the cache only, with a keyed hash of
+ * the address and the agent, and the limits per address with a keyed hash of the address alone.
+ * Neither is used after a minute. When the expired entry is deleted depends on the cache store (the
+ * database one keeps the row until that key is asked for again). Neither the hashes nor their parts
+ * ever reach the statistics.
  */
 final readonly class TrafficFilter
 {

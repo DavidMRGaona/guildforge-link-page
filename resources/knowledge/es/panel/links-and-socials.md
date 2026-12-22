@@ -18,7 +18,7 @@ Además de los eventos y el calendario, la página de enlaces lleva tus propios 
 Se gestionan en **Sitio web** → **Página de enlaces**.
 
 1. Pulsa **Crear enlace**.
-2. Escribe el **Título** y la **Dirección**. Solo se admiten direcciones `https://`, `mailto:` (un correo) y `tel:` (un teléfono). Cualquier otra se rechaza.
+2. Escribe el **Título** y la **Dirección**. Solo se admiten direcciones `https://`, `mailto:` (un correo) y `tel:` (un teléfono). Cualquier otra se rechaza. Un correo o un teléfono queda a la vista de cualquiera: usa los de la asociación, no los de una persona.
 3. Si quieres, añade una **Descripción corta** (una línea bajo el título) y un **Icono**, que se dibuja a la izquierda.
 4. Elige la **Posición**: **Antes de los eventos** o **Después de los eventos**.
 5. Marca **Destacado** si debe verse más grande, con una insignia y un brillo suave (quieto para quien prefiere menos movimiento).

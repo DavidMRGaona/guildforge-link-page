@@ -133,6 +133,16 @@ final class LinkPageServiceProvider extends ModuleServiceProvider
     }
 
     /**
+     * The statistics are daily totals per kind of thing, with no visitor, account or address, the
+     * links and settings are what the site itself publishes and a code's name only serves the panel
+     * (see PersonalDataTest).
+     */
+    public function keepsNoPersonalData(): bool
+    {
+        return true;
+    }
+
+    /**
      * What this module stores in the media library: its settings images and the QR logos.
      *
      * @return list<class-string<MediaUsageSourceInterface>>
