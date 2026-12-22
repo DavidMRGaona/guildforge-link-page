@@ -67,7 +67,11 @@ Página de enlaces para el móvil, con los próximos eventos y el calendario
 
 ## Datos personales
 
-El módulo declara que no guarda datos personales (`keepsNoPersonalData()`). Las estadísticas son totales por día de una cosa contada (un código, un botón, un evento), sin visitante, cuenta ni dirección, y los códigos, los enlaces y los ajustes son lo que la propia web publica. Para no contar dos veces al mismo dispositivo, el filtro de tráfico guarda en la caché, durante un minuto como mucho, un hash con clave de la dirección y el navegador, que nunca llega a las estadísticas. `PersonalDataTest` falla si aparece una columna nueva sin un motivo escrito.
+El módulo declara que no guarda datos personales (`keepsNoPersonalData()`). Las estadísticas son totales por día de una cosa contada (un código, un botón, un evento), sin visitante, cuenta ni dirección, y los enlaces y los ajustes son lo que la propia web publica. El nombre de un código QR no se publica: solo sirve para distinguirlo dentro del panel.
+
+Un botón `mailto:` o `tel:` lleva un correo o un teléfono que queda a la vista de cualquiera: usa contactos de la asociación, no los de una persona.
+
+Para no contar dos veces al mismo dispositivo y limitar el abuso, el filtro de tráfico usa en la caché dos hashes con clave: uno de la dirección y el navegador, y otro de la dirección sola para los límites por dirección. Ninguno llega a las estadísticas ni se usa pasado un minuto. Cuándo se borra la entrada caducada depende del almacén de caché: con el de base de datos, la fila se queda hasta que se vuelve a pedir esa clave. `PersonalDataTest` falla si aparece una columna nueva sin un motivo escrito.
 
 ## Requisitos
 
