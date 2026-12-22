@@ -19,16 +19,16 @@ Cada QR tiene un **código** fijo de seis caracteres y su dirección es siempre 
 
 - Un QR **desactivado** o **borrado** sigue llevando a la página, pero sus escaneos ya no se cuentan.
 - El código de un QR borrado queda reservado para siempre y no se reutiliza.
-- Solo un código que nunca existió da «Página no encontrada».
+- Solo un código que nunca existió da "Página no encontrada".
 
 ## Crear un QR
 
 En el menú lateral, abre **Sitio web** → **Página de enlaces** → **Códigos QR** y pulsa **Crear código QR**.
 
-1. **Nombre**: solo se ve en el panel, por ejemplo «Cartel del local».
-2. **Frase del cartel**: sale debajo del QR en la versión para imprimir. Vacía, se usa «Escanea para ver los próximos eventos».
+1. **Nombre**: solo se ve en el panel, por ejemplo "Cartel del local".
+2. **Frase del cartel**: sale debajo del QR en la versión para imprimir. Vacía, se usa "Escanea para ver los próximos eventos".
 3. **Activo**: déjalo encendido para contar los escaneos.
-4. En **Diseño**, elige el **Color del código** y el **Color del fondo**, el **Margen** (el espacio en blanco alrededor, en porcentaje; los lectores necesitan algo) y, si quieres, un **Logo en el centro**: **Sin logo**, el **Logo del sitio** o una **Imagen propia** (PNG, JPEG, WebP o SVG de hasta 1 MB). Con logo, el código se dibuja con la máxima corrección de errores para que se siga leyendo.
+4. En **Diseño**, elige el **Color del código** y el **Color del fondo**, el **Margen** (el espacio en blanco alrededor, en porcentaje, porque los lectores necesitan algo) y, si quieres, un **Logo en el centro**: **Sin logo**, el **Logo del sitio** o una **Imagen propia** (PNG, JPEG, WebP o SVG de hasta 1 MB). Con logo, el código se dibuja con la máxima corrección de errores para que se siga leyendo.
 5. Mira la **Vista previa**, que se actualiza al cambiar cualquier cosa, también en cuanto termina de subirse un logo, antes de guardar. Si la imagen no sirve como logo, la vista previa lo avisa y sale sin logo, y al guardar el campo explica por qué. Lo mismo con el **Logo del sitio**: si no se puede usar, la vista previa lo dice.
 6. Pulsa **Crear**.
 
@@ -54,7 +54,7 @@ En el menú ⋯ de la fila, elige **Imprimir en A4** o **Imprimir en A5**. Se ab
 
 1. Revisa la hoja en la pantalla.
 2. Pulsa **Imprimir**.
-3. En el diálogo del navegador, deja los márgenes de página en «ninguno» y la escala al 100 %. Para obtener un PDF, elige «Guardar como PDF» en lugar de una impresora.
+3. En el diálogo del navegador, deja los márgenes de página en "ninguno" y la escala al 100 %. Para obtener un PDF, elige "Guardar como PDF" en lugar de una impresora.
 
 ## Activar, desactivar y borrar
 
@@ -73,7 +73,7 @@ Cada QR cuenta por separado. Las cifras están en **Sitio web** → **Página de
 ## Si algo no sale bien
 
 - **El móvil no lee el QR**: usa un color del código muy oscuro sobre un fondo claro, deja algo de margen, y si pusiste un logo prueba a quitarlo o a hacerlo más pequeño. Imprime en SVG o en el PNG más grande.
-- **«Con estos colores no se puede dibujar un QR que los móviles lean»**: el contraste es demasiado bajo; oscurece el color del código.
+- **"Con estos colores no se puede dibujar un QR que los móviles lean"**: el contraste es demasiado bajo. Oscurece el color del código.
 - **No se ha podido dibujar el código**: prueba otro tamaño o quita el logo.
 - **El logo del sitio no sale en el QR**: si la vista previa avisa de que no se puede usar, suele ser un SVG exportado con DOCTYPE o con el tamaño en porcentaje. Expórtalo de nuevo como SVG simple, súbelo en **Configuración del sitio** → **Apariencia**, o elige **Imagen propia** en el QR.
-- **El QR cuenta pocos escaneos**: los escaneos en ráfaga desde un mismo móvil o una misma conexión no se cuentan; en las estadísticas se explica con detalle.
+- **El QR cuenta pocos escaneos**: los escaneos en ráfaga desde un mismo móvil o una misma conexión no se cuentan. En las estadísticas se explica con detalle.

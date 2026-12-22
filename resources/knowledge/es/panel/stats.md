@@ -24,7 +24,7 @@ Los días se cuentan con la hora de la web: lo que pasa a las 23:30 cuenta en es
 
 - **Visitas**: las veces que alguien abre la página de enlaces en su navegador, llegue por un QR, por un enlace compartido o escribiendo la dirección.
 - **Escaneos**: las veces que se abre la dirección de un código QR impreso. Cada código cuenta por separado, así que un código por cartel te dice qué cartel funciona mejor. Un escaneo que acaba en la página cuenta también como visita.
-- **Clics**: las pulsaciones en los enlaces propios, los iconos de redes sociales, los botones de los próximos eventos, el evento destacado, el enlace del aviso, las entradas del calendario, el enlace para ir a la web y los de las páginas legales. En el ranking, debajo de cada nombre se ve de cuál se trata (*Enlace*, *Red social*, *Evento*, *Evento destacado*, *Aviso*, *Calendario*, *Web* o *Página legal*; una página legal retirada después sale como «Página legal sin publicar»): un mismo evento puede salir varias veces, como botón, como destacado y como entrada del calendario.
+- **Clics**: las pulsaciones en los enlaces propios, los iconos de redes sociales, los botones de los próximos eventos, el evento destacado, el enlace del aviso, las entradas del calendario, el enlace para ir a la web y los de las páginas legales. En el ranking, debajo de cada nombre se ve de cuál se trata (*Enlace*, *Red social*, *Evento*, *Evento destacado*, *Aviso*, *Calendario*, *Web* o *Página legal*, y una página legal retirada después sale como "Página legal sin publicar"): un mismo evento puede salir varias veces, como botón, como destacado y como entrada del calendario.
 
 ## Qué no se cuenta
 
@@ -45,7 +45,7 @@ Para que las cifras se parezcan a lo que hace la gente de verdad, se dejan fuera
 - **Algunas formas de abrir un enlace no cuentan**: abrirlo en otra pestaña desde el menú de mantener pulsado, o copiar la dirección.
 - **Calendario**: solo cuentan las entradas de los tres meses anteriores al año siguiente, que son las que la gente abre.
 - **Mucha gente en la misma wifi**: en un local con mucha afluencia, varias personas detrás de la misma conexión pueden llegar al límite de escaneos y quedarse algo por debajo.
-- **Nombres de ahora**: el ranking muestra el título actual de cada enlace. Si un enlace se borra, sus clics salen como *Enlace borrado*; un evento que ya no está, como *Evento que ya no está*.
+- **Nombres de ahora**: el ranking muestra el título actual de cada enlace. Si un enlace se borra, sus clics salen como *Enlace borrado*, y un evento que ya no está, como *Evento que ya no está*.
 
 ## Qué se guarda y qué no
 
