@@ -13,13 +13,13 @@ conditions:
 ---
 La página de enlaces es una página pensada para el móvil que reúne en un solo sitio los próximos eventos, el calendario, tus enlaces y tus redes. Está en la dirección `/enlaces` de {{site_name}} y es la que se abre al escanear un cartel con código QR. No tiene la cabecera ni el menú de la web: solo lo esencial.
 
-Todo se configura en una sola pantalla. En el menú lateral, abre **Sistema**, elige **Configuración** y después **Página de enlaces**. Verás las secciones una debajo de otra; al terminar pulsa **Guardar** (los cambios de todas las secciones se guardan a la vez).
+Todo se configura en una sola pantalla. En el menú lateral, abre **Sistema**, elige **Configuración** y después **Página de enlaces**. Verás las secciones una debajo de otra. Al terminar pulsa **Guardar** (los cambios de todas las secciones se guardan a la vez).
 
 [[action:filament.admin.configuracion.pages.link-page-settings|Abrir los ajustes de la página]]
 
 ## Encender o apagar la página
 
-En la sección **Página** está el interruptor **Página activa**. Apagado, la dirección `/enlaces` responde «Página no encontrada». Los códigos QR ya impresos siguen funcionando: en ese caso llevan a la portada de la web en lugar de a un error.
+En la sección **Página** está el interruptor **Página activa**. Apagado, la dirección `/enlaces` responde "Página no encontrada". Los códigos QR ya impresos siguen funcionando: en ese caso llevan a la portada de la web en lugar de a un error.
 
 En **Texto de presentación** escribes unas líneas que salen debajo del nombre del sitio (hasta 500 caracteres). Déjalo vacío si no quieres ninguna.
 
@@ -84,7 +84,7 @@ Cada una tiene su guía:
 
 ## Si algo no sale bien
 
-- **Un bloque no sale en la página**: comprueba que su módulo está activo. Si en la sección **Bloques** pone que ahora no se puede mostrar, el módulo o su servicio no está disponible; el bloque vuelve solo cuando lo esté.
+- **Un bloque no sale en la página**: comprueba que su módulo está activo. Si en la sección **Bloques** pone que ahora no se puede mostrar, el módulo o su servicio no está disponible. El bloque vuelve solo cuando lo esté.
 - **Un evento no aparece**: comprueba que está publicado, que empieza dentro del **Horizonte**, que tiene alguna de las **Etiquetas** (si has elegido) y que no está en **Eventos escondidos**.
-- **No me deja guardar**: baja hasta el campo marcado en rojo; el mensaje dice qué falla (un contraste insuficiente en **Apariencia**, un enlace no válido, un número fuera de rango…).
+- **No me deja guardar**: baja hasta el campo marcado en rojo. El mensaje dice qué falla (un contraste insuficiente en **Apariencia**, un enlace no válido, un número fuera de rango…).
 - **WhatsApp enseña la tarjeta antigua**: las aplicaciones guardan la tarjeta un tiempo. Prueba a pegar la dirección en una conversación nueva pasados unos minutos.

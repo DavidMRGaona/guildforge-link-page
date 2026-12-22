@@ -90,7 +90,7 @@ return [
         'section' => 'Apariencia',
         'section_help' => 'Cómo se ve la página: colores, fondo, botones y letra. Los colores tienen que leerse bien (contraste AA): si no llegan, no se guardan.',
         'template' => 'Plantilla',
-        'template_help' => '«Colores del sitio» sigue la paleta del sitio. Las demás rellenan los campos de abajo, que luego se pueden cambiar.',
+        'template_help' => '"Colores del sitio" sigue la paleta del sitio. Las demás rellenan los campos de abajo, que luego se pueden cambiar.',
         'theme' => 'Tema',
         'theme_help' => 'Según el dispositivo usa el tema que el visitante eligió en la web o, si no eligió, el de su dispositivo.',
         'logo' => 'Logo',
@@ -105,7 +105,7 @@ return [
         'background' => 'Fondo',
         'background_type' => 'Tipo de fondo',
         'background_angle' => 'Ángulo del degradado',
-        'background_angle_help' => '0° va de abajo arriba; 90°, de izquierda a derecha; 180°, de arriba abajo.',
+        'background_angle_help' => '0° va de abajo arriba, 90° de izquierda a derecha y 180° de arriba abajo.',
         'background_image' => 'Imagen de fondo',
         'background_image_help' => 'PNG, JPG o WebP de hasta 4 MB. Se cubre con el color de fondo de cada tema, con el oscurecido que se elija.',
         'degrees' => 'grados',
@@ -137,7 +137,7 @@ return [
         ],
         'preview' => [
             'title' => 'Vista previa',
-            'help' => 'Así se verá la página en un móvil. Se actualiza mientras editas; el calendario no se muestra.',
+            'help' => 'Así se verá la página en un móvil. Se actualiza mientras editas. El calendario no se muestra.',
             'site_colors' => 'Con los colores del sitio la vista previa es aproximada: el sitio ya los mantiene legibles.',
             'invalid' => 'Algún valor no es válido todavía: se muestra la última apariencia guardada.',
             'sample_event' => 'Partida de presentación',
@@ -221,7 +221,7 @@ return [
 
     'social' => [
         'section' => 'Redes sociales',
-        'section_help' => 'Una fila de iconos con las redes y los medios de contacto de la asociación. Las direcciones son las del sitio: se cambian en :group → :page, pestañas «:social» y «:contact», y así todos los módulos usan las mismas.',
+        'section_help' => 'Una fila de iconos con las redes y los medios de contacto de la asociación. Las direcciones son las del sitio: se cambian en :group → :page, pestañas ":social" y ":contact", y así todos los módulos usan las mismas.',
         'position' => 'Dónde va la fila',
         'shown' => 'Redes que se muestran',
         'shown_help' => 'Debajo de cada red, la dirección que tiene el sitio. Una red sin dirección no se puede marcar.',
@@ -279,7 +279,7 @@ return [
             'calendar' => 'Calendario',
         ],
         'enabled' => 'Página activa',
-        'enabled_help' => 'Apagada, la dirección /enlaces responde «Página no encontrada».',
+        'enabled_help' => 'Apagada, la dirección /enlaces responde "Página no encontrada".',
         'intro' => 'Texto de presentación',
         'intro_help' => 'Se muestra debajo del nombre del sitio.',
         'events_limit' => 'Máximo de eventos',
@@ -293,7 +293,7 @@ return [
         'events_hidden' => 'Eventos escondidos',
         'events_hidden_help' => 'No se muestran nunca, aunque estén fijados.',
         'calendar_initial_view' => 'Vista inicial',
-        'calendar_initial_view_help' => 'La lista se lee mejor en el móvil; desde la página se puede pasar a la otra vista.',
+        'calendar_initial_view_help' => 'La lista se lee mejor en el móvil. Desde la página se puede pasar a la otra vista.',
     ],
 
     'blocks' => [
@@ -314,7 +314,7 @@ return [
 
     'share' => [
         'section' => 'Compartir',
-        'section_help' => 'La tarjeta que WhatsApp, Telegram y las redes sociales enseñan al compartir la página, y el botón «Compartir» de la propia página. Lo que dejes vacío se toma del sitio.',
+        'section_help' => 'La tarjeta que WhatsApp, Telegram y las redes sociales enseñan al compartir la página, y el botón "Compartir" de la propia página. Lo que dejes vacío se toma del sitio.',
         'title' => 'Título de la tarjeta',
         'title_help' => 'Vacío, el nombre del sitio. Se recorta a 70 caracteres.',
         'description' => 'Descripción de la tarjeta',
@@ -333,18 +333,18 @@ return [
 
     'notice' => [
         'section' => 'Aviso temporal',
-        'section_help' => 'Una línea arriba del todo para lo puntual: «Este sábado el local está cerrado». Fuera de sus fechas no se muestra. Las fechas se escriben en la zona horaria del sitio.',
+        'section_help' => 'Una línea arriba del todo para lo puntual: "Este sábado el local está cerrado". Fuera de sus fechas no se muestra. Las fechas se escriben en la zona horaria del sitio.',
         'enabled' => 'Mostrar el aviso',
         'enabled_help' => 'Desactivado, el aviso se guarda pero no se muestra.',
         'text' => 'Texto del aviso',
         'text_help' => 'Corto y directo, hasta :max caracteres.',
         'tone' => 'Tono',
-        'tone_help' => 'Cambia el icono, el borde y la palabra que antecede al texto; los colores siguen los de la página, con el contraste comprobado.',
+        'tone_help' => 'Cambia el icono, el borde y la palabra que antecede al texto. Los colores siguen los de la página, con el contraste comprobado.',
         'link_url' => 'Enlace',
         'link_url_help' => 'Opcional. Una dirección que empiece por https:// o una ruta del sitio, como /eventos.',
         'link_url_invalid' => 'Escribe una dirección que empiece por https:// o una ruta del sitio que empiece por /.',
         'link_label' => 'Texto del enlace',
-        'link_label_help' => 'Vacío, «Más información». Hasta :max caracteres.',
+        'link_label_help' => 'Vacío, "Más información". Hasta :max caracteres.',
         'starts_at' => 'Mostrar desde',
         'starts_at_help' => 'Vacío, se muestra desde ya.',
         'ends_at' => 'Mostrar hasta',
@@ -359,9 +359,9 @@ return [
 
     'featured' => [
         'section' => 'Evento destacado',
-        'section_help' => 'Un evento en grande bajo el logo, con su imagen, la fecha, el lugar y una cuenta atrás. Solo eventos publicados. Si destacas uno, no se repite en «Próximos eventos».',
+        'section_help' => 'Un evento en grande bajo el logo, con su imagen, la fecha, el lugar y una cuenta atrás. Solo eventos publicados. Si destacas uno, no se repite en "Próximos eventos".',
         'mode' => 'Qué evento destacar',
-        'mode_help' => 'Automático: el que empieza antes entre los que no han terminado; cuando termina, pasa al siguiente. A mano: el que elijas, y desaparece al terminar.',
+        'mode_help' => 'Automático: el que empieza antes entre los que no han terminado. Cuando termina, pasa al siguiente. A mano: el que elijas, y desaparece al terminar.',
         'tag' => 'Solo con la etiqueta',
         'tag_help' => 'Opcional. Vacío, el próximo evento publicado. Los eventos escondidos de la lista tampoco se destacan.',
         'event' => 'Evento',
@@ -384,7 +384,7 @@ return [
         'preview_alt' => 'Vista previa del código QR',
         'preview_unavailable' => 'Con estos colores no se puede dibujar un QR que los móviles lean.',
         'preview_logo_unusable' => 'La imagen subida no se puede usar como logo: tiene que ser PNG, JPEG o WebP de hasta 1 MB y 2048 × 2048 px, o un SVG de hasta 1 MB bien formado, sin DOCTYPE y con viewBox o con ancho y alto. La vista previa sale sin logo.',
-        'preview_site_logo_unusable' => 'El logo del sitio no se puede poner en el QR: no se puede leer o es un SVG mal formado, con DOCTYPE o sin viewBox ni tamaño. El QR sale sin logo: elige «Imagen propia» o cambia el logo en «Configuración del sitio → Apariencia».',
+        'preview_site_logo_unusable' => 'El logo del sitio no se puede poner en el QR: no se puede leer o es un SVG mal formado, con DOCTYPE o sin viewBox ni tamaño. El QR sale sin logo: elige "Imagen propia" o cambia el logo en "Configuración del sitio → Apariencia".',
         'address_copied' => 'Dirección copiada',
         'sections' => [
             'origin' => 'Origen',
@@ -396,7 +396,7 @@ return [
         ],
         'fields' => [
             'name' => 'Nombre',
-            'name_help' => 'Solo se ve en el panel, p. ej. «Cartel del local».',
+            'name_help' => 'Solo se ve en el panel, p. ej. "Cartel del local".',
             'code' => 'Código',
             'tagline' => 'Frase del cartel',
             'tagline_help' => 'Debajo del QR en la versión para imprimir. Vacía, se usa la frase por defecto.',
@@ -408,9 +408,9 @@ return [
             'margin_help' => 'Espacio en blanco alrededor, en porcentaje del tamaño. Los lectores necesitan algo de margen.',
             'logo_source' => 'Logo en el centro',
             'logo_source_help' => 'Con logo, el código se dibuja con la máxima corrección de errores para que se siga leyendo.',
-            'logo_source_no_site_logo' => 'El sitio aún no tiene logo: con «Logo del sitio» el QR sale sin logo hasta que se suba uno en la configuración.',
+            'logo_source_no_site_logo' => 'El sitio aún no tiene logo: con "Logo del sitio" el QR sale sin logo hasta que se suba uno en la configuración.',
             'logo' => 'Imagen del logo',
-            'logo_help' => 'PNG, JPEG o WebP de hasta 1 MB y 2048 × 2048 px, o SVG de hasta 1 MB. Del SVG se guarda solo el dibujo (sin scripts ni enlaces); los textos, mejor convertidos a trazados.',
+            'logo_help' => 'PNG, JPEG o WebP de hasta 1 MB y 2048 × 2048 px, o SVG de hasta 1 MB. Del SVG se guarda solo el dibujo (sin scripts ni enlaces). Los textos, mejor convertidos a trazados.',
             'format' => 'Formato',
             'updated_at' => 'Modificado',
         ],
@@ -425,7 +425,7 @@ return [
         ],
         'actions' => [
             'download' => 'Descargar',
-            'download_heading' => 'Descargar «:name»',
+            'download_heading' => 'Descargar ":name"',
             'print' => 'Imprimir en :paper',
             'deactivate' => 'Desactivar',
             'deactivate_description' => 'El QR seguirá llevando a la página, pero sus escaneos dejarán de contarse.',
@@ -445,7 +445,7 @@ return [
         ],
         'print' => [
             'title' => ':name · :paper',
-            'help' => 'Comprueba la vista y pulsa «Imprimir». Para un PDF, elige «Guardar como PDF» como impresora. Sin márgenes de página y a escala 100 %.',
+            'help' => 'Comprueba la vista y pulsa "Imprimir". Para un PDF, elige "Guardar como PDF" como impresora. Sin márgenes de página y a escala 100 %.',
             'paper' => 'Tamaño de papel',
             'print' => 'Imprimir',
             'sheet' => 'Hoja :paper',

@@ -116,7 +116,7 @@ describe('FeaturedEvent', () => {
         expect(status.text()).toBe('');
     });
 
-    it('says «Hoy» from the first instant of the venue day, still counting down', async () => {
+    it('says "Hoy" from the first instant of the venue day, still counting down', async () => {
         const wrapper = mountBlock('2026-11-13T23:59:59+01:00');
         expect(label(wrapper)).toBe('');
 
@@ -126,7 +126,7 @@ describe('FeaturedEvent', () => {
         expect(countdown(wrapper)).toBe('18 h 0 min');
     });
 
-    it('says «Ahora mismo» on the second the event starts and drops the countdown', async () => {
+    it('says "Ahora mismo" on the second the event starts and drops the countdown', async () => {
         const wrapper = mountBlock('2026-11-14T17:59:59+01:00');
         expect(label(wrapper)).toBe(es.linkPage.featuredToday);
 

@@ -61,7 +61,7 @@ describe('NoticeBanner', () => {
         expect(link.text()).toBe('Ver novedades');
     });
 
-    it('links with «Más información» when it has no label', () => {
+    it('links with "Más información" when it has no label', () => {
         const link = mountNotice({ link: { url: '/eventos', label: null } }).get('a');
 
         expect(link.attributes('href')).toBe('/eventos');

@@ -42,7 +42,7 @@ En la sección **Programación**, **Se muestra desde** y **Se muestra hasta** li
 
 ### Borrar
 
-Borrar un enlace lo quita de la página y no se puede recuperar. Se pide confirmar y marcar la casilla «Entiendo que se borra para siempre».
+Borrar un enlace lo quita de la página y no se puede recuperar. Se pide confirmar y marcar la casilla "Entiendo que se borra para siempre".
 
 ## Redes sociales
 
@@ -59,6 +59,6 @@ Mientras no cambies nada, se muestran todas las redes que tenga el sitio.
 
 ## Si algo no sale bien
 
-- **«No es una dirección válida»**: la dirección debe empezar por `https://`, `mailto:` o `tel:`. Las `http://` sin la «s» no se admiten.
+- **"No es una dirección válida"**: la dirección debe empezar por `https://`, `mailto:` o `tel:`. Las `http://` sin la "s" no se admiten.
 - **Una red no se puede marcar**: el sitio aún no tiene su dirección. Añádela en **Sitio web** → **Nosotros**.
-- **No veo mi enlace en la página**: mira su **Estado** en la lista. Si está **Oculto**, actívalo; si está **Programado** o **Caducado**, ajusta las fechas.
+- **No veo mi enlace en la página**: mira su **Estado** en la lista. Si está **Oculto**, actívalo. Si está **Programado** o **Caducado**, ajusta las fechas.
