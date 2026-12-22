@@ -65,9 +65,13 @@ Página de enlaces para el móvil, con los próximos eventos y el calendario
   - `link-page.qr.visited` (servidor, sin propiedades): un escaneo de QR que el filtro de tráfico ha contado (`CountingQrScanRecorder`), así que no suman los agentes automáticos, las precargas ni el mismo dispositivo en 30 s, ni los códigos desactivados o borrados. Cuenta también con la página de enlaces apagada, cuando la redirección va a la portada. La petición se marca como nunca medida (`AnalyticsExclusions::exclude()`), así que el evento sale con la dirección fija `/_server/link-page` y nunca con `/qr/<código>`.
 - **Guías de ayuda del panel** (base de conocimiento del core, categoría *content*, en `resources/knowledge/es/panel/`): `link-page.panel.settings` (ajustes, eventos, bloques, calendario y tarjeta al compartir), `link-page.panel.appearance` (plantillas, colores y contraste), `link-page.panel.notice-and-featured-event` (aviso temporal y evento destacado), `link-page.panel.links-and-socials` (enlaces propios y redes), `link-page.panel.qr-codes` (crear, descargar e imprimir) y `link-page.panel.stats`. Cada una se ve solo con el permiso de lo que explica (la de enlaces y redes, con `links.manage` o `settings.manage`). Los ajustes, la lista de códigos QR, la de enlaces propios y las estadísticas llevan un botón de ayuda que abre su guía. `php artisan knowledge:lint --module=link-page` y `KnowledgeGuidesTest` las validan.
 
+## Datos personales
+
+El módulo declara que no guarda datos personales (`keepsNoPersonalData()`). Las estadísticas son totales por día de una cosa contada (un código, un botón, un evento), sin visitante, cuenta ni dirección, y los códigos, los enlaces y los ajustes son lo que la propia web publica. Para no contar dos veces al mismo dispositivo, el filtro de tráfico guarda en la caché, durante un minuto como mucho, un hash con clave de la dirección y el navegador, que nunca llega a las estadísticas. `PersonalDataTest` falla si aparece una columna nueva sin un motivo escrito.
+
 ## Requisitos
 
-- GuildForge core `^3.105.0` (eventos de uso de la analítica, core#943 y #945; las miniaturas de la biblioteca de medios con `ShowsMediaPreviews` necesitan ≥ 3.90, core#837)
+- GuildForge core `^3.117.0` (contrato de datos personales, core#1055 y #1083; eventos de uso de la analítica, core#943 y #945; las miniaturas de la biblioteca de medios con `ShowsMediaPreviews` necesitan ≥ 3.90, core#837)
 - PHP >= 8.5, Laravel >= 13, Filament 5
 
 El core rechaza el módulo si no se cumplen (`module.json` → `requires`).
